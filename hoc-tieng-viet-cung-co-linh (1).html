@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Học tiếng Việt cùng cô Linh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdf6e3, #ffe4c4);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1100px;
+      background: #ffffffdd;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 20px 24px 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-block h1 {
+      font-size: 26px;
+      color: #b34700;
+    }
+
+    .title-block h2 {
+      font-size: 18px;
+      color: #444;
+    }
+
+    .meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      align-items: flex-end;
+    }
+
+    .meta-block span {
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: #fff5e6;
+      border: 1px solid #ffd9a3;
+    }
+
+    .squirrel-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .squirrel {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f8d4a8, #8b5a2b);
+      position: relative;
+      animation: bounce 1s infinite alternate;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .squirrel::before {
+      content: "🐿️";
+      position: absolute;
+      font-size: 52px;
+      top: 12px;
+      left: 14px;
+    }
+
+    .speech-bubble {
+      background: #fff;
+      border-radius: 14px;
+      padding: 8px 12px;
+      border: 1px dashed #ff9900;
+      max-width: 320px;
+      font-size: 14px;
+      color: #333;
+      position: relative;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 20px;
+      border-width: 10px;
+      border-style: solid;
+      border-color: transparent #fff transparent transparent;
+    }
+
+    @keyframes bounce {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-10px);
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fffdf7;
+      border: 1px solid #ffe0ac;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .student-info input {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      min-width: 160px;
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #ffd9a3;
+    }
+
+    .badge strong {
+      color: #d2691e;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #ff9900;
+      color: white;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.2s;
+    }
+
+    button:hover {
+      background: #ff7f00;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 2fr 1.3fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid #ffe0ac;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .quiz-header span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff8e8;
+      border: 1px solid #ffd19a;
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .question-extra {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 4px;
+      font-style: italic;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #fffaf2;
+      border-radius: 12px;
+      border: 1px solid #ffd9a3;
+      padding: 8px 10px;
+      font-size: 14px;
+      position: relative;
+    }
+
+    .option-btn.correct {
+      background: #e5ffd8;
+      border-color: #63c132;
+    }
+
+    .option-btn.wrong {
+      background: #ffe3e3;
+      border-color: #ff6b6b;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .feedback.correct {
+      color: #2e7d32;
+    }
+
+    .feedback.wrong {
+      color: #c62828;
+    }
+
+    .control-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .hint-text {
+      color: #777;
+      font-style: italic;
+    }
+
+    .memory-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid #ffd9a3;
+      font-size: 14px;
+    }
+
+    .memory-card h3 {
+      font-size: 16px;
+      color: #b34700;
+      margin-bottom: 6px;
+    }
+
+    .memory-card h4 {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .memory-card ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .memory-card li {
+      margin-bottom: 2px;
+    }
+
+    .memory-highlight {
+      background: #fff8e8;
+      border-left: 3px solid #ff9900;
+      padding: 4px 8px;
+      border-radius: 10px;
+      margin: 4px 0;
+    }
+
+    .certificate-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 10px;
+    }
+
+    .certificate {
+      background: #fffdf4;
+      border-radius: 18px;
+      padding: 20px 24px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid #f7c56d;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .certificate::before,
+    .certificate::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid #2e8b57;
+      border-top-color: transparent;
+      border-right-color: transparent;
+      top: -40px;
+      left: -60px;
+      opacity: 0.35;
+    }
+
+    .certificate::after {
+      left: auto;
+      right: -60px;
+      border-left-color: transparent;
+      border-bottom-color: transparent;
+    }
+
+    .certificate .trophy {
+      font-size: 60px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .certificate h2 {
+      font-size: 22px;
+      margin-bottom: 4px;
+      color: #b34700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .certificate h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #444;
+      position: relative;
+      z-index: 1;
+    }
+
+    .certificate p {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 4px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .certificate .name {
+      font-weight: 700;
+      font-size: 18px;
+      color: #d2691e;
+    }
+
+    .certificate .laurel {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #2e8b57;
+      position: relative;
+      z-index: 1;
+    }
+
+    .close-cert-btn {
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="title-block">
+        <h1>Học tiếng Việt cùng cô Linh</h1>
+        <h2>Môn: Tiếng Việt – Kì 1</h2>
+      </div>
+      <div class="meta-block">
+        <span>Lớp học: Ôn tập từ ngữ chỉ đặc điểm &amp; câu nêu đặc điểm</span>
+        <span>Nhân vật đồng hành: Sóc nâu dễ thương 🐿️</span>
+      </div>
+    </header>
+
+    <div class="squirrel-area">
+      <div class="squirrel"></div>
+      <div class="speech-bubble" id="squirrelMessage">
+        Xin chào! Mình là Sóc Nâu. Cùng mình ôn lại từ ngữ chỉ đặc điểm và câu nêu đặc điểm nhé! 🐿️
+      </div>
+    </div>
+
+    <div class="top-bar">
+      <div class="student-info">
+        <label for="studentName"><strong>Tên học sinh:</strong></label>
+        <input type="text" id="studentName" placeholder="Nhập tên con..." />
+        <button id="startBtn">Bắt đầu bài luyện</button>
+      </div>
+      <div class="stats">
+        <span class="badge">⏱ Thời gian: <strong id="timer">00:00</strong></span>
+        <span class="badge">⭐ Điểm: <strong id="score">0</strong> / 10</span>
+        <span class="badge">✅ Đúng: <strong id="correctCount">0</strong></span>
+        <span class="badge">❌ Sai: <strong id="wrongCount">0</strong></span>
+      </div>
+    </div>
+
+    <div class="content-layout">
+      <!-- Khu vực câu hỏi -->
+      <section class="quiz-card">
+        <div class="quiz-header">
+          <span>Câu hỏi: <strong id="questionNumber">0 / 10</strong></span>
+          <span id="questionTypeLabel">---</span>
+        </div>
+        <div class="question-text" id="questionText">
+          Nhấn "Bắt đầu bài luyện" để Sóc Nâu đọc câu hỏi đầu tiên nhé!
+        </div>
+        <div class="question-extra" id="questionExtra"></div>
+        <div class="options" id="optionsContainer"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="control-row">
+          <span class="hint-text" id="hintText">Gợi ý và đáp án sẽ xuất hiện sau khi con chọn.</span>
+          <div>
+            <button id="nextBtn" disabled>➡ Câu tiếp theo</button>
+            <button id="restartBtn">🔁 Làm lại</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Góc ghi nhớ -->
+      <aside class="memory-card">
+        <h3>📘 Góc ghi nhớ</h3>
+        <h4>1. Từ ngữ chỉ đặc điểm là gì?</h4>
+        <div class="memory-highlight">
+          Là những từ cho biết <strong>đặc điểm, tính chất</strong> của người, sự vật, con vật, sự việc.
+        </div>
+        <ul>
+          <li>Ví dụ: <em>ngoan ngoãn, chăm chỉ, hiền lành, cao, thấp, tròn, đỏ...</em></li>
+          <li>Thường trả lời cho câu hỏi: <em>"Như thế nào?"</em></li>
+        </ul>
+
+        <h4>2. Câu nêu đặc điểm là gì?</h4>
+        <div class="memory-highlight">
+          Là câu dùng để <strong>nói lên đặc điểm</strong> của người, sự vật, con vật, sự việc.
+        </div>
+        <ul>
+          <li>Thường có dạng: <strong>Ai (cái gì, con gì) + như thế nào?</strong></li>
+          <li>Ví dụ: <em>Bé Bống rất ngoan ngoãn. / Con mèo rất dễ thương.</em></li>
+          <li>Cuối câu có <strong>dấu chấm (.)</strong>.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Giấy chứng nhận -->
+  <div class="certificate-overlay" id="certificateOverlay">
+    <div class="certificate">
+      <div class="trophy">🏆</div>
+      <h2>GIẤY CHỨNG NHẬN HOÀN THÀNH</h2>
+      <h3>Học tiếng Việt cùng cô Linh</h3>
+      <p>Trao tặng cho học sinh:</p>
+      <p class="name" id="certName">Tên học sinh</p>
+      <p id="certScore">Hoàn thành bài luyện với điểm số 0/10.</p>
+      <p id="certDetail">Chúc mừng con đã ôn tập tốt từ ngữ chỉ đặc điểm và câu nêu đặc điểm! 🎉</p>
+      <div class="laurel">🌿🌿🌿 Vòng nguyệt quế dành cho con! 🌿🌿🌿</div>
+      <button class="close-cert-btn" id="closeCertBtn">Đóng lại</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        type: "adjective",
+        question: 'Trong câu: "Bé Na rất ngoan ngoãn.", từ ngữ chỉ đặc điểm là:',
+        extra: "",
+        options: ["Bé Na", "rất", "ngoan ngoãn", "Bé Na rất"],
+        correctIndex: 2,
+        explanation: 'Từ "ngoan ngoãn" cho biết đặc điểm của Bé Na nên là từ chỉ đặc điểm.'
+      },
+      {
+        type: "adjective",
+        question: 'Trong câu: "Con mèo trắng bé nhỏ.", từ ngữ chỉ đặc điểm là:',
+        extra: "",
+        options: ["Con mèo", "trắng", "bé nhỏ", "trắng, bé nhỏ"],
+        correctIndex: 3,
+        explanation: '"trắng, bé nhỏ" cho biết đặc điểm (màu sắc, kích thước) của con mèo.'
+      },
+      {
+        type: "sentence",
+        question: "Câu nào dưới đây là câu nêu đặc điểm?",
+        extra: "",
+        options: [
+          "Con mèo, con chó, con gà.",
+          "Con mèo rất dễ thương.",
+          "Bạn Nam và bạn Lan.",
+          "Trên cành cây có chim."
+        ],
+        correctIndex: 1,
+        explanation: '"Con mèo rất dễ thương." nói lên đặc điểm của con mèo → câu nêu đặc điểm.'
+      },
+      {
+        type: "sentence",
+        question: "Câu nào là câu nêu đặc điểm đúng?",
+        extra: "",
+        options: [
+          "Hoa hồng rất thơm.",
+          "Hoa hồng, hoa cúc, hoa mai.",
+          "Trong vườn có nhiều hoa.",
+          "Cây xanh trong sân trường."
+        ],
+        correctIndex: 0,
+        explanation: '"Hoa hồng rất thơm." cho biết đặc điểm của hoa hồng → câu nêu đặc điểm.'
+      },
+      {
+        type: "adjective",
+        question: 'Chọn nhóm từ toàn là từ chỉ đặc điểm:',
+        extra: "",
+        options: [
+          "bút, vở, thước",
+          "xanh, đỏ, vàng",
+          "chạy, nhảy, đá",
+          "cô giáo, học sinh, lớp"
+        ],
+        correctIndex: 1,
+        explanation: '"xanh, đỏ, vàng" đều chỉ màu sắc → chỉ đặc điểm.'
+      },
+      {
+        type: "sentence",
+        question: "Câu nào dưới đây là câu nêu đặc điểm của bạn nhỏ?",
+        extra: "",
+        options: [
+          "Bạn Mai rất chăm chỉ.",
+          "Bạn Mai và bạn Hà.",
+          "Lớp em có nhiều bạn.",
+          "Bạn Minh đi học."
+        ],
+        correctIndex: 0,
+        explanation: '"Bạn Mai rất chăm chỉ." nêu đặc điểm của bạn Mai → câu nêu đặc điểm.'
+      },
+      {
+        type: "adjective",
+        question: 'Trong câu: "Chiếc cặp mới rất đẹp.", từ chỉ đặc điểm là:',
+        extra: "",
+        options: ["Chiếc cặp", "mới", "rất", "đẹp"],
+        correctIndex: 3,
+        explanation: '"đẹp" cho biết đặc điểm của chiếc cặp → từ chỉ đặc điểm.'
+      },
+      {
+        type: "sentence",
+        question: "Câu nào là câu nêu đặc điểm đúng kiểu: Ai (cái gì, con gì) + như thế nào?",
+        extra: "",
+        options: [
+          "Trên cây có nhiều quả.",
+          "Quả cam ngọt lịm.",
+          "Cam, quýt, bưởi.",
+          "Em và mẹ đi chợ."
+        ],
+        correctIndex: 1,
+        explanation: '"Quả cam ngọt lịm." có kiểu "Quả cam (cái gì) + ngọt lịm (như thế nào)" → câu nêu đặc điểm.'
+      },
+      {
+        type: "adjective",
+        question: "Từ nào dưới đây là từ chỉ đặc điểm?",
+        extra: "",
+        options: ["chơi đùa", "cao", "bàn ghế", "sân trường"],
+        correctIndex: 1,
+        explanation: '"cao" chỉ đặc điểm về chiều cao.'
+      },
+      {
+        type: "sentence",
+        question: "Câu nào là câu nêu đặc điểm và có dấu chấm đúng?",
+        extra: "",
+        options: [
+          "Bầu trời hôm nay thật trong xanh",
+          "Bầu trời hôm nay thật trong xanh.",
+          "Bầu trời hôm nay",
+          "Bầu trời hôm nay trong xanh?"
+        ],
+        correctIndex: 1,
+        explanation: 'Câu "Bầu trời hôm nay thật trong xanh." nói đặc điểm bầu trời và kết thúc bằng dấu chấm.'
+      }
+    ];
+
+    let currentQuestionIndex = -1;
+    let score = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let answered = false;
+
+    let audioCtx = null;
+    function playBeep(isCorrect) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = isCorrect ? 880 : 220;
+        gainNode.gain.value = 0.15;
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.18);
+      } catch (e) {
+      }
+    }
+
+    const studentNameInput = document.getElementById("studentName");
+    const startBtn = document.getElementById("startBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const timerEl = document.getElementById("timer");
+    const scoreEl = document.getElementById("score");
+    const correctCountEl = document.getElementById("correctCount");
+    const wrongCountEl = document.getElementById("wrongCount");
+    const questionNumberEl = document.getElementById("questionNumber");
+    const questionTypeLabel = document.getElementById("questionTypeLabel");
+    const questionTextEl = document.getElementById("questionText");
+    const questionExtraEl = document.getElementById("questionExtra");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackEl = document.getElementById("feedback");
+    const hintTextEl = document.getElementById("hintText");
+    const squirrelMessageEl = document.getElementById("squirrelMessage");
+
+    const certificateOverlay = document.getElementById("certificateOverlay");
+    const certName = document.getElementById("certName");
+    const certScore = document.getElementById("certScore");
+    const certDetail = document.getElementById("certDetail");
+    const closeCertBtn = document.getElementById("closeCertBtn");
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        timerEl.textContent = formatTime(secondsElapsed);
+      }, 1000);
+    }
+
+    function resetState() {
+      currentQuestionIndex = -1;
+      score = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      secondsElapsed = 0;
+      answered = false;
+
+      timerEl.textContent = "00:00";
+      scoreEl.textContent = "0";
+      correctCountEl.textContent = "0";
+      wrongCountEl.textContent = "0";
+      questionNumberEl.textContent = "0 / 10";
+
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+      questionTextEl.textContent =
+        'Nhấn "Bắt đầu bài luyện" để Sóc Nâu đọc câu hỏi đầu tiên nhé!';
+      questionExtraEl.textContent = "";
+      optionsContainer.innerHTML = "";
+      questionTypeLabel.textContent = "---";
+      hintTextEl.textContent =
+        "Gợi ý và đáp án sẽ xuất hiện sau khi con chọn.";
+
+      squirrelMessageEl.textContent =
+        "Sóc Nâu sẵn sàng rồi! Nhập tên và nhấn “Bắt đầu bài luyện” nhé!";
+
+      if (timerInterval) clearInterval(timerInterval);
+    }
+
+    function updateStatsUI() {
+      scoreEl.textContent = String(score);
+      correctCountEl.textContent = String(correctCount);
+      wrongCountEl.textContent = String(wrongCount);
+      questionNumberEl.textContent = `${Math.min(
+        currentQuestionIndex + 1,
+        questions.length
+      )} / ${questions.length}`;
+    }
+
+    function showQuestion() {
+      if (currentQuestionIndex < 0 || currentQuestionIndex >= questions.length) {
+        return;
+      }
+
+      const q = questions[currentQuestionIndex];
+      answered = false;
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+      optionsContainer.innerHTML = "";
+
+      if (q.type === "adjective") {
+        questionTypeLabel.textContent = "🔎 Nhận diện: Từ ngữ chỉ đặc điểm";
+        hintTextEl.textContent =
+          'Gợi ý: Từ chỉ đặc điểm thường trả lời cho câu hỏi "Như thế nào?".';
+      } else {
+        questionTypeLabel.textContent = "📝 Câu nêu đặc điểm";
+        hintTextEl.textContent =
+          "Gợi ý: Câu nêu đặc điểm thường có dạng: Ai/cái gì/con gì + như thế nào?";
+      }
+
+      questionTextEl.textContent = q.question;
+      questionExtraEl.textContent = q.extra || "";
+
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () =>
+          handleAnswer(index, q.correctIndex, q.explanation)
+        );
+        optionsContainer.appendChild(btn);
+      });
+
+      squirrelMessageEl.textContent =
+        "Sóc Nâu hỏi nè, con hãy chọn đáp án mà con cho là đúng nhé! 🐿️";
+      nextBtn.disabled = true;
+    }
+
+    function handleAnswer(chosenIndex, correctIndex, explanation) {
+      if (answered) return;
+      answered = true;
+
+      const optionButtons = Array.from(
+        optionsContainer.getElementsByClassName("option-btn")
+      );
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIndex) {
+          btn.classList.add("correct");
+        }
+        if (idx === chosenIndex && idx !== correctIndex) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      if (chosenIndex === correctIndex) {
+        score++;
+        correctCount++;
+        feedbackEl.textContent = "✔ Chính xác! " + explanation;
+        feedbackEl.className = "feedback correct";
+        playBeep(true);
+        squirrelMessageEl.textContent =
+          "Tuyệt vời! Con giỏi quá, Sóc Nâu vỗ tay khen nè! 👏";
+      } else {
+        wrongCount++;
+        feedbackEl.textContent = "✘ Chưa đúng rồi. " + explanation;
+        feedbackEl.className = "feedback wrong";
+        playBeep(false);
+        squirrelMessageEl.textContent =
+          "Không sao đâu, mình đọc lại lời giải thích rồi thử câu sau nhé! 💪";
+      }
+
+      updateStatsUI();
+      nextBtn.disabled = false;
+
+      if (currentQuestionIndex === questions.length - 1) {
+        nextBtn.textContent = "🎉 Xem giấy chứng nhận";
+      } else {
+        nextBtn.textContent = "➡ Câu tiếp theo";
+      }
+    }
+
+    function showCertificate() {
+      const name = studentNameInput.value.trim() || "Bạn nhỏ chăm ngoan";
+      certName.textContent = name;
+      certScore.textContent = `Hoàn thành bài luyện với điểm số ${score}/${questions.length}.`;
+      if (score === questions.length) {
+        certDetail.textContent =
+          "Xuất sắc! Con đã làm đúng tất cả các câu. Sóc Nâu và cô Linh rất tự hào về con! 🌟";
+      } else if (score >= 7) {
+        certDetail.textContent =
+          "Rất tốt! Con đã ôn tập rất chăm chỉ. Hãy luyện thêm để giỏi hơn nữa nhé! 💖";
+      } else {
+        certDetail.textContent =
+          "Con đã cố gắng rồi, hãy luyện lại một lần nữa với Sóc Nâu để nhớ bài hơn nhé! 💪";
+      }
+      certificateOverlay.style.display = "flex";
+    }
+
+    startBtn.addEventListener("click", () => {
+      resetState();
+      secondsElapsed = 0;
+      timerEl.textContent = "00:00";
+      startTimer();
+
+      currentQuestionIndex = 0;
+      updateStatsUI();
+      showQuestion();
+
+      const name = studentNameInput.value.trim() || "bạn nhỏ";
+      squirrelMessageEl.textContent =
+        "Sóc Nâu chào " +
+        name +
+        "! Chúng mình bắt đầu ôn tập nào! 🐿️";
+    });
+
+    restartBtn.addEventListener("click", () => {
+      resetState();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        updateStatsUI();
+        showQuestion();
+      } else {
+        if (timerInterval) clearInterval(timerInterval);
+        showCertificate();
+      }
+    });
+
+    closeCertBtn.addEventListener("click", () => {
+      certificateOverlay.style.display = "none";
+    });
+
+    resetState();
+  </script>
+</body>
+</html>
